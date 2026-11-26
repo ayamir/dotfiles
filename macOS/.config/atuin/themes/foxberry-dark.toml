@@ -1,0 +1,11 @@
+[theme]
+name = "foxberry-dark"
+
+[colors]
+Base = "#D8DEE9"
+Annotation = "#81A1C1"
+Guidance = "#88C0D0"
+Important = "#88C0D0"
+AlertInfo = "#A3BE8C"
+AlertWarn = "#EBCB8B"
+AlertError = "#BF616A"

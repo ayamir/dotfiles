@@ -1,0 +1,77 @@
+--- a/init.lua
++++ b/init.lua
+@@ -1,4 +1,18 @@
+-vim.g.base46_cache = vim.fn.stdpath("data") .. "/base46/"
++local function appearance_theme()
++  local appearance = vim.env.FOXBERRY_APPEARANCE
++  if not appearance and vim.fn.has("mac") == 1 then
++    local value = vim.fn.system({ "/usr/bin/defaults", "read", "-g", "AppleInterfaceStyle" })
++    appearance = vim.v.shell_error == 0 and vim.trim(value):lower() or "light"
++  end
++  return appearance == "dark" and "nord" or "foxberry"
++end
++
++local function theme_cache(theme)
++  return vim.fn.stdpath("data") .. "/base46-" .. theme .. "/"
++end
++
++vim.g.foxberry_startup_theme = appearance_theme()
++vim.g.base46_cache = theme_cache(vim.g.foxberry_startup_theme)
+ vim.g.mapleader = " "
+ vim.api.nvim_set_option_value("guifont", "JetBrainsMono Nerd Font:h12", {})
+ vim.g.neovide_input_macos_option_key_is_meta = "both"
+@@ -42,6 +56,11 @@
+   { import = "plugins" },
+ }, lazy_config)
+ 
++-- Rebuild the theme-specific cache the first time this appearance is used.
++if not vim.uv.fs_stat(vim.g.base46_cache .. "defaults") then
++  require("base46").compile()
++end
++
+ -- load theme
+ dofile(vim.g.base46_cache .. "defaults")
+ dofile(vim.g.base46_cache .. "statusline")
+@@ -52,6 +71,29 @@
+ require("options")
+ require("autocmds")
+ 
++-- Use each theme's own cache, including when an existing window switches.
++local function toggle_theme()
++  local theme = require("nvconfig").base46.theme
++  local selected = theme == "foxberry" and "nord" or "foxberry"
++  require("nvconfig").base46.theme = selected
++  vim.g.base46_cache = theme_cache(selected)
++  require("plenary.reload").reload_module("base46")
++  require("base46").load_all_highlights()
++  require("base46").toggle_theme = toggle_theme
++end
++require("base46").toggle_theme = toggle_theme
++
++local last_appearance = vim.g.foxberry_startup_theme
++vim.api.nvim_create_autocmd("FocusGained", {
++  callback = function()
++    local selected = appearance_theme()
++    if selected ~= last_appearance and selected ~= require("nvconfig").base46.theme then
++      toggle_theme()
++    end
++    last_appearance = selected
++  end,
++})
++
+ vim.schedule(function()
+   require("mappings")
+ end)
+--- a/lua/chadrc.lua
++++ b/lua/chadrc.lua
+@@ -24,8 +24,8 @@
+ end
+ 
+ M.base46 = {
+-  theme = "rosepine-dawn",
+-  theme_toggle = { "rosepine-dawn", "rosepine" },
++  theme = vim.g.foxberry_startup_theme or "foxberry",
++  theme_toggle = { "foxberry", "nord" },
+   transparency = helper.is_linux(),
+ 
+   hl_override = {

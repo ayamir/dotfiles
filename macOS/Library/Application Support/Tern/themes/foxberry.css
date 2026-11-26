@@ -1,0 +1,33 @@
+:root {
+  color-scheme: light;
+  --tv-bg: #e5e9f0;
+  --tv-fg: #3b4252;
+  --tv-cur: #a35e75;
+  --tv-cur-ink: #e5e9f0;
+  --page: #e5e9f0;
+  --ink: #3b4252;
+  --accent: #a35e75;
+  --t1: #3b4252;
+  --t2: #434C5E;
+  --t3: #6A7488;
+  --t4: #707B90;
+  --ok: #4e8044;
+  --bad: #be525a;
+  --warn: #967044;
+  --ansi0: #3b4252;
+  --ansi1: #be525a;
+  --ansi2: #4e8044;
+  --ansi3: #967044;
+  --ansi4: #5374b3;
+  --ansi5: #986393;
+  --ansi6: #287f92;
+  --ansi7: #6a7488;
+  --ansi8: #4c566a;
+  --ansi9: #da656d;
+  --ansi10: #619756;
+  --ansi11: #ad8455;
+  --ansi12: #658acd;
+  --ansi13: #b077ab;
+  --ansi14: #489784;
+  --ansi15: #8e97a8;
+}

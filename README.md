@@ -17,6 +17,10 @@ bash zsh/setup.sh             # 装机
 - `zsh/setup.sh` — 装依赖、备份并软链 `~/.zshrc`，装完核对版本。
 - `~/.zshrc.local` — 机器/个人专属配置，最后加载。默认不进 Git；本机这份收在 [`omarchy/zshrc.local`](./omarchy/zshrc.local)。
 
+## macOS themes
+
+[Foxberry and Nord setup](./macOS/README.md).
+
 ## Omarchy config
 
 My [Omarchy](https://omarchy.org/) desktop overrides live in [`omarchy/`](./omarchy): Hyprland workspace/window placement (ported from [`catppuccin/.config/awesome/rc.lua`](./catppuccin/.config/awesome/rc.lua)), terminals, starship prompt, Omarchy shell bar.

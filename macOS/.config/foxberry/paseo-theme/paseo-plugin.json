@@ -1,0 +1,7 @@
+{
+  "id": "foxberry-nord",
+  "name": "Foxberry and Nord",
+  "requirements": {
+    "paseo": ">=0.16.0"
+  }
+}

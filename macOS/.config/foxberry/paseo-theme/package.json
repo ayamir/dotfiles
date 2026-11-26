@@ -1,0 +1,12 @@
+{
+  "name": "paseo-foxberry-nord",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@getpaseo/plugin": "0.16.2",
+    "typescript": "^5.9.3"
+  }
+}

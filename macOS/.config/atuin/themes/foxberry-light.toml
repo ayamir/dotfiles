@@ -1,0 +1,11 @@
+[theme]
+name = "foxberry-light"
+
+[colors]
+Base = "#3b4252"
+Annotation = "#5374b3"
+Guidance = "#287f92"
+Important = "#a35e75"
+AlertInfo = "#4e8044"
+AlertWarn = "#967044"
+AlertError = "#be525a"

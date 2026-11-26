@@ -19,6 +19,8 @@ command -v herdr >/dev/null || {
 
 mkdir -p "$dst/plugins/config"
 cp "$src/config.toml" "$src/config-gpui.toml" "$src/herdr-file-jump.sh" "$dst/"
+mkdir -p "$dst/themes"
+cp "$src/themes/Foxberry" "$src/themes/Nord" "$dst/themes/"
 cp -R "$src/plugins/config/." "$dst/plugins/config/"
 
 for c in cargo node curl; do

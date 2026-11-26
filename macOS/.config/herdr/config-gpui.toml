@@ -11,7 +11,7 @@
 
 # Built-ins: Default, Nord, Dracula, Catppuccin Mocha, Catppuccin Latte.
 # Also accepts a Ghostty theme name, an absolute path, or a ~/ path.
-theme = "Rose Pine Dawn"
+theme = "light:~/.config/herdr/themes/Foxberry,dark:~/.config/herdr/themes/Nord"
 
 # Ask before closing a tab (closing terminates its terminal processes).
 # Pane close confirmation is independent and remains enabled.

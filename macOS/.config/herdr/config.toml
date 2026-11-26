@@ -6,9 +6,11 @@ switch_ascii_input_source_in_prefix = true
 kitty_graphics = true
 
 [theme]
-name = "rose-pine-dawn"
+name = "nord"
 
-auto_switch = false
+auto_switch = true
+light_name = "terminal"
+dark_name = "nord"
 [ui.toast]
 delivery = "system"
 
@@ -126,3 +128,15 @@ rows = [
   ]
 ]
 # <<< herdr-radar sidebar block
+
+[theme.custom.light]
+sidebar_bg = "#ECEFF4"
+panel_bg = "#E5E9F0"
+active_row_bg = "#D8DEE9"
+selection_bg = "#C9D0DC"
+text = "#3B4252"
+accent = "#A35E75"
+green = "#4E8044"
+blue = "#5374B3"
+red = "#BE525A"
+yellow = "#967044"

@@ -1,0 +1,40 @@
+@import url("./inkwell.css");
+
+:root {
+  color-scheme: light;
+  --bg-color: #ECEFF4;
+  --text-color: #3B4252;
+  --heading-color: #2E3440;
+  --heading-secondary: #3B4252;
+  --link-color: #5374B3;
+  --link-hover: #287F92;
+  --border-color: #C9D0DC;
+  --border-light: #E5E9F0;
+  --code-bg: #E5E9F0;
+  --code-text: #A35E75;
+  --blockquote-bg: #E5E9F0;
+  --blockquote-border: #5374B3;
+  --blockquote-text: #6A7488;
+  --table-header-bg: #D8DEE9;
+  --table-stripe-bg: #E5E9F0;
+  --table-border: #C9D0DC;
+  --mark-bg: #EBCB8B;
+  --selection-bg: #D8DEE9;
+  --meta-color: #6A7488;
+  --hr-color: #C9D0DC;
+  --active-file-bg-color: #D8DEE9;
+  --active-file-text-color: #3B4252;
+  --active-file-border-color: #A35E75;
+  --window-border: #C9D0DC;
+  --rawblock-bg-color: #E5E9F0;
+  --side-bar-bg-color: #E5E9F0;
+  --control-text-color: #3B4252;
+}
+
+#write mark { color: #2E3440; }
+.CodeMirror { color: #3B4252; }
+.cm-s-inner .cm-string, .cm-s-inner .cm-string-2 { color: #4E8044; }
+.cm-s-inner .cm-keyword, .cm-s-inner .cm-atom { color: #986393; }
+.cm-s-inner .cm-number, .cm-s-inner .cm-def { color: #5374B3; }
+.cm-s-inner .cm-comment { color: #6A7488; }
+.cm-s-inner .cm-tag, .cm-s-inner .cm-attribute { color: #287F92; }
