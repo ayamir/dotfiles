@@ -62,11 +62,11 @@ hl.config({
 -- o.window("com.mitchellh.ghostty", { scroll_touchpad = 0.2 })
 
 -- Four-finger horizontal swipes switch workspaces with Hyprland's native animation.
--- A shorter travel distance makes the workspace follow the fingers more closely.
--- Commit after 10% of the animation, about 18 px of finger travel.
+-- Longer travel slows down how quickly workspaces follow the fingers.
+-- Commit after 10% of the animation, about 30 px of finger travel.
 -- Keep swipes within existing workspaces instead of creating a new one at the edge.
 hl.config({ gestures = {
-  workspace_swipe_distance = 180,
+  workspace_swipe_distance = 300,
   workspace_swipe_cancel_ratio = 0.1,
   workspace_swipe_create_new = false,
 } })

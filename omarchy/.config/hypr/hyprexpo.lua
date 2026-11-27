@@ -15,7 +15,7 @@ if loaded then
     workspace_method = "first 1",
     gaps_in = 8,
     gaps_out = 8,
-    gesture_distance = 200,
+    gesture_distance = 300,
     keynav_enable = 0,
     cancel_key = "escape",
     show_workspace_names = 1,
