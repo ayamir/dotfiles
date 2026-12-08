@@ -4,7 +4,7 @@
 # 设计原则
 #   1. 只用 zsh 原生功能；第三方工具/插件「存在才加载」，缺了不报错
 #   2. 不写死机器路径：Homebrew 前缀、插件位置都在运行时探测
-#   3. 私密 / 机器专属配置放 ~/.zshrc.local（不进仓库，最后加载，可覆盖一切）
+#   3. 个人 / 机器配置已并入本文件末尾；其他机器（如 omarchy）仍可用 ~/.zshrc.local 覆盖
 #   4. 安装：bash setup.sh
 #
 # 段落顺序有意义：
@@ -269,6 +269,39 @@ if source_first "$COBALT_SPARK_DIR/cobalt-spark.plugin.zsh"; then
   bindkey -M emacs '^X^P' cobalt-spark-copy-cwd   # 复制当前目录
 fi
 
-# ---------- 机器 / 个人覆盖层（最后加载，可覆盖以上一切）----------
-# 放 token、GUI App 集成、机器专属 PATH 等不进仓库的东西。
+# ---------- 个人 / 机器配置（原 ~/.zshrc.local 已并入本文件）----------
+# 多为「存在才生效」的守卫，跨机器安全；不需要再单独维护 ~/.zshrc.local。
+export EDITOR=nvim               # 强制 nvim，不理会环境里预设的 EDITOR
+export MISE_YES=1                # mise 自动信任配置，少一次确认
+
+# 机器专属 PATH
+add_to_path /opt/homebrew/opt/coreutils/libexec/gnubin   # GNU coreutils
+add_to_path "$HOME/.lmstudio/bin"
+
+# 工具集成
+[[ -s "$HOME/.bun/_bun" ]] && source "$HOME/.bun/_bun"   # bun 补全
+
+# CmdIME 输入法切换
+[[ -x '/Applications/CmdIME.app/Contents/MacOS/keyboardctl' ]] && \
+  eval "$('/Applications/CmdIME.app/Contents/MacOS/keyboardctl' shell-init zsh)"
+
+# GitHub token：动态从 gh 取，不把明文写进文件
+if command -v gh >/dev/null 2>&1; then
+  export GH_TOKEN="$(gh auth token 2>/dev/null)"
+fi
+
+# foxberry 外观
+[[ -r "${XDG_CONFIG_HOME:-$HOME/.config}/foxberry/appearance.zsh" ]] && source "${XDG_CONFIG_HOME:-$HOME/.config}/foxberry/appearance.zsh"
+
+# Tern pane navigation at the zsh prompt
+if [[ ${TERM_PROGRAM-} == tern && -r "$HOME/clone/smart-splits-backend-tern/shell/tern-navigation.zsh" ]]; then
+  source "$HOME/clone/smart-splits-backend-tern/shell/tern-navigation.zsh"
+fi
+
+# ---------- 机器覆盖层（其他机器仍可用 ~/.zshrc.local，最后加载可覆盖以上一切）----------
 [[ -r ${ZDOTDIR:-$HOME}/.zshrc.local ]] && source ${ZDOTDIR:-$HOME}/.zshrc.local
+
+### envkey (managed installer) ###
+# envkey: load secrets from macOS Keychain. manage: envkey set/del/list
+if [ -r "/Users/ayamir/.local/share/envkey/envkey.collect" ]; then . "$HOME/.local/share/envkey/envkey.collect"; fi
+### end envkey ###
